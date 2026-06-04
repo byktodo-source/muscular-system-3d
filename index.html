@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explorador 3D interactivo del sistema muscular humano. Aprende anatomía, fisiología y más.">
+    <meta name="keywords" content="sistema muscular, anatomía, 3D, educativo, músculos, contracción">
+    <title>Sistema Muscular 3D - Explorador Interactivo</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/info-panel.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- SIDEBAR DE NAVEGACIÓN -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h1>🧬 Sistema Muscular</h1>
+                <p class="subtitle">Explorador 3D Interactivo</p>
+            </div>
+
+            <nav class="menu" id="menu">
+                <div class="menu-section">
+                    <h3>📖 Fundamentos</h3>
+                    <button class="menu-btn" data-section="intro">
+                        <span class="icon">📚</span> Introducción
+                    </button>
+                    <button class="menu-btn" data-section="functions">
+                        <span class="icon">⚡</span> Funciones
+                    </button>
+                    <button class="menu-btn" data-section="characteristics">
+                        <span class="icon">✨</span> Características
+                    </button>
+                </div>
+
+                <div class="menu-section">
+                    <h3>🔬 Estructura</h3>
+                    <button class="menu-btn" data-section="types">
+                        <span class="icon">🎯</span> Tipos de Tejido
+                    </button>
+                    <button class="menu-btn" data-section="anatomy">
+                        <span class="icon">📐</span> Anatomía
+                    </button>
+                    <button class="menu-btn" data-section="microscopic">
+                        <span class="icon">🔭</span> Estructura Microscópica
+                    </button>
+                </div>
+
+                <div class="menu-section">
+                    <h3>💪 Fisiología</h3>
+                    <button class="menu-btn" data-section="contraction">
+                        <span class="icon">🔄</span> Contracción Muscular
+                    </button>
+                    <button class="menu-btn" data-section="actin_myosin">
+                        <span class="icon">⚙️</span> Ciclo Actina-Miosina
+                    </button>
+                    <button class="menu-btn" data-section="fatigue">
+                        <span class="icon">⚠️</span> Fatiga Muscular
+                    </button>
+                </div>
+
+                <div class="menu-section">
+                    <h3>🏋️ Salud</h3>
+                    <button class="menu-btn" data-section="main_muscles">
+                        <span class="icon">💯</span> Músculos Principales
+                    </button>
+                    <button class="menu-btn" data-section="diseases">
+                        <span class="icon">🏥</span> Enfermedades
+                    </button>
+                    <button class="menu-btn" data-section="injuries">
+                        <span class="icon">🩹</span> Lesiones Comunes
+                    </button>
+                    <button class="menu-btn" data-section="nutrition">
+                        <span class="icon">🥗</span> Nutrición
+                    </button>
+                </div>
+
+                <div class="menu-section">
+                    <h3>🔗 Integración</h3>
+                    <button class="menu-btn" data-section="systems">
+                        <span class="icon">🫀</span> Relación Sistémica
+                    </button>
+                    <button class="menu-btn" data-section="oxygen">
+                        <span class="icon">💨</span> Importancia del Oxígeno
+                    </button>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="reset-btn" id="resetView">↺ Reiniciar Vista</button>
+            </div>
+        </aside>
+
+        <!-- ÁREA PRINCIPAL -->
+        <main class="main-content">
+            <!-- CANVAS 3D -->
+            <div id="canvasContainer" class="canvas-3d"></div>
+
+            <!-- PANEL DE INFORMACIÓN -->
+            <div class="info-panel" id="infoPanel">
+                <div class="info-header">
+                    <h2 id="infoTitle">Sistema Muscular</h2>
+                    <button class="close-btn" id="closeInfo">×</button>
+                </div>
+                <div class="info-body" id="infoBody">
+                    <p>Selecciona un tema en el menú para comenzar a explorar...</p>
+                </div>
+                <div class="info-footer">
+                    <button class="nav-btn prev-btn" id="prevBtn">← Anterior</button>
+                    <button class="nav-btn next-btn" id="nextBtn">Siguiente →</button>
+                </div>
+            </div>
+
+            <!-- CONTROLES 3D -->
+            <div class="controls-panel">
+                <div class="control-group">
+                    <label>Rotación</label>
+                    <button class="control-btn" id="rotateBtn" title="Activar rotación automática">⟲</button>
+                </div>
+                <div class="control-group">
+                    <label>Zoom</label>
+                    <button class="control-btn" id="zoomInBtn" title="Acercar">🔍+</button>
+                    <button class="control-btn" id="zoomOutBtn" title="Alejar">🔍−</button>
+                </div>
+                <div class="control-group">
+                    <label>Vista</label>
+                    <select id="viewMode" title="Cambiar modo de vista">
+                        <option value="perspective">Perspectiva</option>
+                        <option value="orthogonal">Ortogonal</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- INDICADOR DE CARGA -->
+            <div class="loading-indicator" id="loadingIndicator">
+                <div class="spinner"></div>
+                <p>Cargando aplicación...</p>
+            </div>
+
+            <!-- MENÚ MÓVIL TOGGLE -->
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </main>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="js/data/muscle-data.js"></script>
+    <script src="js/scene-manager.js"></script>
+    <script src="js/models/muscular-system.js"></script>
+    <script src="js/models/muscle-types.js"></script>
+    <script src="js/models/muscle-structure.js"></script>
+    <script src="js/models/contraction.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/controls.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
